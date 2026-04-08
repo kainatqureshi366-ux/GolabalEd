@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalED Connect | Learn. Innovate. Succeed.</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { margin: 0; background-color: #FAFAF8; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap');
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const courses = [
+            { id: 1, track: "English Language & Communication", trackColor: "#E8F4F0", trackAccent: "#2D7A5F", icon: "🗣️", launched: "2022", courses: [
+                { code: "ELC-101", title: "Academic English Foundations", level: "Beginner", duration: "8 weeks", format: "Hybrid", enrolled: 312, rating: 4.8, certified: true, description: "Core academic writing, reading comprehension, and oral communication.", outcomes: ["Essay writing", "Academic vocabulary", "Presentation"], fee: "PKR 4,500" },
+                { code: "ELC-201", title: "IELTS / TOEFL Bootcamp", level: "Intermediate", duration: "10 weeks", format: "Hybrid", enrolled: 456, rating: 4.9, certified: false, description: "Structured preparation for international proficiency exams.", outcomes: ["Exam strategies", "Mock tests", "Feedback"], fee: "PKR 8,000" }
+            ]},
+            { id: 2, track: "Digital Marketing & E-Commerce", trackColor: "#F0EEF8", trackAccent: "#5B4FD4", icon: "📈", launched: "2023", courses: [
+                { code: "DME-101", title: "Digital Marketing Essentials", level: "Beginner", duration: "8 weeks", format: "Self-Paced", enrolled: 534, rating: 4.7, certified: true, description: "Fundamentals of SEO, SMM, and content strategy.", outcomes: ["SEO basics", "Social Media", "Analytics"], fee: "PKR 5,000" },
+                { code: "DME-302", title: "Google Professional Certificate", level: "Advanced", duration: "6 months", format: "Self-Paced", enrolled: 203, rating: 4.9, certified: true, description: "Official Google Career Certificate program.", outcomes: ["7 Google Courses", "Capstone", "Portfolio"], fee: "PKR 12,000" }
+            ]},
+            { id: 3, track: "AI & EdTech Tools", trackColor: "#FEF3E8", trackAccent: "#D4600A", icon: "🤖", launched: "2023", courses: [
+                { code: "AET-101", title: "AI Tools for Researchers", level: "Beginner", duration: "4 weeks", format: "Self-Paced", enrolled: 621, rating: 4.8, certified: true, description: "Practical use of ChatGPT, Gemini, and prompt engineering.", outcomes: ["Prompt Engineering", "Research AI", "Automation"], fee: "PKR 3,500" }
+            ]}
+        ];
+
+        const stats = [
+            { label: "Courses", value: "22+" },
+            { label: "Enrollments", value: "5,900+" },
+            { label: "Rating", value: "4.8 ★" }
+        ];
+
+        function GlobalEDConnect() {
+            const [selectedCourse, setSelectedCourse] = useState(null);
+
+            return (
+                <div style={{ fontFamily: "'Inter', sans-serif", color: "#1a1a1a" }}>
+                    {/* Header */}
+                    <div style={{ background: "#0D1F2D", color: "white", padding: "60px 20px", textAlign: "center" }}>
+                        <h1 style={{ fontSize: "36px", margin: "0" }}>GlobalED Connect</h1>
+                        <p style={{ color: "#7FB3C8" }}>Learn. Innovate. Succeed.</p>
+                    </div>
+
+                    {/* Stats */}
+                    <div style={{ background: "#2D7A5F", display: "flex", justifyContent: "space-around", padding: "20px", color: "white" }}>
+                        {stats.map(s => (
+                            <div key={s.label}>
+                                <div style={{ fontWeight: "bold", fontSize: "20px" }}>{s.value}</div>
+                                <div style={{ fontSize: "12px", opacity: 0.8 }}>{s.label}</div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Courses */}
+                    <div style={{ maxWidth: "800px", margin: "40px auto", padding: "0 20px" }}>
+                        {courses.map(track => (
+                            <div key={track.id} style={{ marginBottom: "40px" }}>
+                                <h2 style={{ color: track.trackAccent, borderBottom: `2px solid ${track.trackAccent}`, paddingBottom: "10px" }}>
+                                    {track.icon} {track.track}
+                                </h2>
+                                {track.courses.map(course => (
+                                    <div 
+                                        key={course.code}
+                                        onClick={() => setSelectedCourse(selectedCourse === course.code ? null : course.code)}
+                                        style={{ background: "white", padding: "20px", borderRadius: "10px", marginBottom: "10px", boxShadow: "0 2px 5px rgba(0,0,0,0.1)", cursor: "pointer" }}
+                                    >
+                                        <div style={{ display: "flex", justifyContent: "space-between" }}>
+                                            <strong>{course.title}</strong>
+                                            <span style={{ color: track.trackAccent, fontWeight: "bold" }}>{course.fee}</span>
+                                        </div>
+                                        {selectedCourse === course.code && (
+                                            <div style={{ marginTop: "15px", fontSize: "14px", color: "#555" }}>
+                                                <p>{course.description}</p>
+                                                <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
+                                                    {course.outcomes.map(o => <span key={o} style={{ background: track.trackColor, padding: "2px 8px", borderRadius: "5px", fontSize: "11px" }}>{o}</span>)}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Footer */}
+                    <footer style={{ background: "#0D1F2D", color: "#7FB3C8", padding: "20px", textAlign: "center", fontSize: "12px" }}>
+                        GlobalED Connect · Sukkur, Pakistan · Founded by Fatima Dayo
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<GlobalEDConnect />);
+    </script>
+</body>
+</html>
